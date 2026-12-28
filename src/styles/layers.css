@@ -1,0 +1,366 @@
+/* ==========================================================================
+   IPHONE CHASSIS (DESKTOP >= 768px) & CLEAN FULLSCREEN RESPONSIVE (MOBILE < 768px)
+   Proportions: 70.6 : 146.6 (iPhone 15 Pro / 16 Pro aspect ratio)
+   ========================================================================== */
+
+/* Default Blush Pink Desktop Atmosphere Variables */
+.desktop-viewport-container {
+  --desk-bg-1: #FFE8F0;
+  --desk-bg-2: #FFDCE8;
+  --desk-bg-3: #F9C6D9;
+  --desk-spotlight-1: rgba(255, 249, 251, 0.9);
+  --desk-spotlight-2: rgba(219, 39, 119, 0.12);
+  --desk-dot-color: rgba(219, 39, 119, 0.18);
+  --desk-aura-core: rgba(219, 39, 119, 0.28);
+  --desk-aura-mid: rgba(244, 114, 182, 0.18);
+  --desk-aura-outer: rgba(255, 220, 232, 0.12);
+
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle per-screen atmosphere shifts */
+.desktop-viewport-container.theme-page-0 {
+  --desk-bg-1: #FFE8F0;
+  --desk-bg-2: #FFDCE8;
+  --desk-bg-3: #F9C5D8;
+  --desk-aura-core: rgba(219, 39, 119, 0.26);
+}
+
+.desktop-viewport-container.theme-page-1 {
+  --desk-bg-1: #FFEDF3;
+  --desk-bg-2: #FFDCE8;
+  --desk-bg-3: #F8C4D8;
+  --desk-aura-core: rgba(236, 72, 153, 0.28);
+}
+
+.desktop-viewport-container.theme-page-2 {
+  --desk-bg-1: #FFE6EF;
+  --desk-bg-2: #FBD3E2;
+  --desk-bg-3: #F5BDD3;
+  --desk-aura-core: rgba(219, 39, 119, 0.3);
+}
+
+.desktop-viewport-container.theme-page-3 {
+  --desk-bg-1: #FFEAF2;
+  --desk-bg-2: #FFD8E6;
+  --desk-bg-3: #F8C2D7;
+  --desk-aura-core: rgba(244, 114, 182, 0.32);
+}
+
+.desktop-viewport-container.theme-page-4 {
+  --desk-bg-1: #FFF2F7;
+  --desk-bg-2: #FFE0EC;
+  --desk-bg-3: #FAD1E1;
+  --desk-aura-core: rgba(219, 39, 119, 0.22);
+}
+
+.desktop-viewport-container.theme-page-5 {
+  --desk-bg-1: #FFE3EE;
+  --desk-bg-2: #FFD4E5;
+  --desk-bg-3: #F7BBD3;
+  --desk-aura-core: rgba(219, 39, 119, 0.35);
+}
+
+@media (min-width: 768px) {
+  .desktop-viewport-container {
+    background:
+      radial-gradient(ellipse at 50% 40%, var(--desk-spotlight-1) 0%, transparent 65%),
+      radial-gradient(circle at 15% 25%, var(--desk-spotlight-2) 0%, transparent 45%),
+      radial-gradient(circle at 85% 75%, var(--desk-spotlight-2) 0%, transparent 45%),
+      radial-gradient(circle at 50% 35%, var(--desk-bg-1) 0%, var(--desk-bg-2) 50%, var(--desk-bg-3) 100%);
+    position: relative;
+    perspective: 1400px;
+    perspective-origin: center center;
+    transition: background 1.2s cubic-bezier(0.25, 1, 0.4, 1);
+  }
+
+  /* Royal Starlight Lattice Background Overlay */
+  .desktop-viewport-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+      radial-gradient(var(--desk-dot-color) 1px, transparent 1px),
+      radial-gradient(var(--desk-dot-color) 1px, transparent 1px);
+    background-size: 36px 36px;
+    background-position: 0 0, 18px 18px;
+    opacity: 0.45;
+    pointer-events: none;
+    z-index: 0;
+    transition: all 1.2s cubic-bezier(0.25, 1, 0.4, 1);
+  }
+
+  /* Ambient Glow Aura Behind the Phone Frame */
+  .desktop-viewport-container::before {
+    content: '';
+    position: absolute;
+    width: 580px;
+    height: 780px;
+    border-radius: 50%;
+    background: radial-gradient(
+      ellipse at center,
+      var(--desk-aura-core) 0%,
+      var(--desk-aura-mid) 35%,
+      var(--desk-aura-outer) 60%,
+      transparent 75%
+    );
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    filter: blur(52px);
+    pointer-events: none;
+    z-index: 0;
+    animation: desktopAuraBreath 7s ease-in-out infinite alternate;
+    transition: background 1.2s cubic-bezier(0.25, 1, 0.4, 1);
+  }
+
+  @keyframes desktopAuraBreath {
+    0% {
+      opacity: 0.75;
+      transform: translate(-50%, -50%) scale(0.94);
+    }
+    100% {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+  }
+
+  /* iPhone Main Wrapper: native 384px mobile proportions scaled smoothly to viewport height */
+  .iphone-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(384px, calc(92dvh * (70.6 / 146.6)));
+    height: min(797px, 92dvh);
+    aspect-ratio: 70.6 / 146.6;
+    transform-origin: center center;
+    z-index: 10;
+  }
+
+  /* Physical Hardware Buttons - Apple Grade Brushed Titanium Precision */
+  .btn-hardware {
+    position: absolute;
+    z-index: 1;
+    cursor: default;
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+
+  /* Left Edge Buttons: Action, Vol Up, Vol Down */
+  .btn-action,
+  .btn-vol-up,
+  .btn-vol-down {
+    left: -4.5px;
+    width: 4.5px;
+    border-radius: 3.5px 0 0 3.5px;
+    background: linear-gradient(
+      180deg,
+      #827a81 0%,
+      #4e474d 18%,
+      #2d272c 50%,
+      #4e474d 82%,
+      #827a81 100%
+    );
+    box-shadow:
+      inset 0.8px 1px 1px rgba(255, 255, 255, 0.45),
+      inset 0 -1px 1px rgba(0, 0, 0, 0.9),
+      -2px 0 4px rgba(0, 0, 0, 0.45);
+    border-left: 0.5px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .btn-action {
+    top: 15.5%;
+    height: 3.6%;
+  }
+
+  .btn-vol-up {
+    top: 22.5%;
+    height: 6.6%;
+  }
+
+  .btn-vol-down {
+    top: 31.2%;
+    height: 6.6%;
+  }
+
+  /* Right Edge Power Button */
+  .btn-power {
+    right: -4.5px;
+    top: 24.5%;
+    width: 4.5px;
+    height: 9.8%;
+    border-radius: 0 3.5px 3.5px 0;
+    background: linear-gradient(
+      180deg,
+      #827a81 0%,
+      #4e474d 18%,
+      #2d272c 50%,
+      #4e474d 82%,
+      #827a81 100%
+    );
+    box-shadow:
+      inset -0.8px 1px 1px rgba(255, 255, 255, 0.45),
+      inset 0 -1px 1px rgba(0, 0, 0, 0.9),
+      2px 0 4px rgba(0, 0, 0, 0.45);
+    border-right: 0.5px solid rgba(255, 255, 255, 0.25);
+  }
+
+  /* Right Edge Camera Control Sensor */
+  .btn-camera-control {
+    right: -3px;
+    top: 68.5%;
+    width: 3px;
+    height: 7.2%;
+    border-radius: 0 2px 2px 0;
+    background: linear-gradient(
+      180deg,
+      #595257 0%,
+      #352f34 30%,
+      #1f1a1e 70%,
+      #595257 100%
+    );
+    box-shadow:
+      inset -0.5px 0.5px 0.5px rgba(255, 255, 255, 0.3),
+      inset 0 -0.5px 0.5px rgba(0, 0, 0, 0.9),
+      1px 0 3px rgba(0, 0, 0, 0.35);
+    border-right: 0.5px solid rgba(255, 255, 255, 0.15);
+  }
+
+  /* Main iPhone Plum-Charcoal / Titanium Chassis */
+  .iphone-device-frame {
+    width: 100%;
+    height: 100%;
+    background: #1A0A10;
+    border-radius: 50px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow:
+      0 0 0 1px #786f77,
+      0 0 0 4px #2b242a,
+      0 0 0 5.5px #1A0A10,
+      0 32px 68px -18px rgba(107, 16, 46, 0.42),
+      0 10px 28px rgba(26, 10, 16, 0.35),
+      0 0 60px rgba(219, 39, 119, 0.16);
+    border: 4px solid #1A0A10;
+  }
+
+  /* Dynamic Island (Pill Notch) */
+  .iphone-notch {
+    position: absolute;
+    top: 11px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 96px;
+    height: 26px;
+    background: #1A0A10;
+    border-radius: 20px;
+    z-index: 999;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35), inset 0 0 1px rgba(255, 255, 255, 0.15);
+  }
+
+  .notch-lens {
+    width: 9.5px;
+    height: 9.5px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #2b3f66, #0d1222 70%);
+    box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.4);
+    position: relative;
+  }
+  .notch-lens::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 2.5px;
+    height: 2.5px;
+    background: rgba(255, 255, 255, 0.65);
+    border-radius: 50%;
+  }
+
+  .notch-sensor {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #0d0812;
+    box-shadow: inset 0 0 1px rgba(255, 255, 255, 0.22);
+  }
+}
+
+/* Inner App Viewport */
+.inner-app-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: #FFF9FB;
+}
+
+@media (min-width: 768px) {
+  .inner-app-container {
+    border-radius: 45px;
+  }
+}
+
+/* ==========================================================================
+   REAL MOBILE SCREEN (< 768px): 100% CLEAN NATIVE FULLSCREEN
+   ========================================================================== */
+@media (max-width: 767px) {
+  .desktop-viewport-container {
+    background: #FFF9FB;
+  }
+
+  .desktop-viewport-container::before,
+  .desktop-viewport-container::after {
+    display: none;
+  }
+
+  .iphone-wrapper {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    display: block;
+    transform: none !important;
+  }
+
+  .iphone-device-frame {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #FFF9FB;
+  }
+
+  .btn-hardware,
+  .iphone-notch {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desktop-viewport-container::before {
+    animation: none;
+    transform: translate(-50%, -50%);
+  }
+}

@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --color-app-bg: #FFF9FB;
+  --color-desktop-backdrop: #FFDCE8;
+  --color-card-surface: #FFDCE6;
+  --color-accent: #DB2777;
+  --color-accent-hover: #BE185D;
+  --color-text-deep: #6B102E;
+  --color-text-muted: #9D5C70;
+  --color-frame-bezel: #1A0A10;
+
+  --font-display: "Fredoka", "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-hand: "Caveat", cursive;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #FFF9FB;
+    color: #6B102E;
+    font-family: var(--font-body);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (min-width: 768px) {
+    html,
+    body,
+    #root {
+      background-color: #FFDCE8;
+      overflow: hidden;
+    }
+  }
+}
+
+/* Custom sleek inner scrollbar inside the iPhone screen */
+.phone-scroll-container {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.phone-scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+/* Safe area helpers for mobile edge-to-edge (layered so responsive md: utilities override cleanly) */
+@layer utilities {
+  .safe-top-inset {
+    padding-top: max(14px, env(safe-area-inset-top));
+  }
+
+  .safe-bottom-inset {
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+}
+
+/* Real warm ivory cotton stationery paper texture for Screen 4 */
+.stationery-paper {
+  background-color: #FBF6EC;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 253, 248, 0.75) 0%, transparent 70%),
+    radial-gradient(ellipse at 50% 100%, rgba(226, 200, 170, 0.25) 0%, transparent 65%),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 31px,
+      rgba(196, 152, 128, 0.18) 31px,
+      rgba(196, 152, 128, 0.18) 32px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(180, 145, 110, 0.025) 0px,
+      rgba(180, 145, 110, 0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  background-position-y: 0, 0, 18px, 0;
+  box-shadow:
+    inset 0 0 28px rgba(186, 144, 108, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 16px 34px -14px rgba(107, 16, 46, 0.22);
+}
+
+/* 3D card flip perspective helpers */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
