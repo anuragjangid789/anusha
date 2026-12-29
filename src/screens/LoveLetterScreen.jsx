@@ -124,10 +124,10 @@ export function LoveLetterScreen({ data, phoneScreenRef, onNext }) {
       }
     }
 
-    let delay = 28;
-    if (currentChar === ',' || currentChar === ';') delay = 130;
-    else if (currentChar === '.' || currentChar === '!' || currentChar === '?') delay = 240;
-    else if (currentChar === '—') delay = 150;
+    let delay = 42;
+    if (currentChar === ',' || currentChar === ';') delay = 160;
+    else if (currentChar === '.' || currentChar === '!' || currentChar === '?') delay = 320;
+    else if (currentChar === '\n') delay = 240;
 
     const timer = window.setTimeout(() => {
       setTypedChars((prev) => Math.min(prev + 1, segmentOffsets.totalChars));
@@ -220,7 +220,7 @@ export function LoveLetterScreen({ data, phoneScreenRef, onNext }) {
                 return (
                   <p
                     key={index}
-                    className="font-hand font-semibold text-[23px] leading-[1.38] text-[#4A1C2A]"
+                    className="font-letter font-medium text-[16px] leading-[1.68] text-[#3D1220] whitespace-pre-line"
                   >
                     {renderSegment(segIndex)}
                   </p>
@@ -240,11 +240,6 @@ export function LoveLetterScreen({ data, phoneScreenRef, onNext }) {
                   {renderSegment(segments.length - 1)}
                 </p>
               </div>
-              {isComplete ? (
-                <span className="font-hand font-semibold text-[20px] text-[#8B5E4B]">
-                  {data.dateLabel}
-                </span>
-              ) : null}
             </div>
           ) : null}
         </div>

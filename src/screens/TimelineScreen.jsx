@@ -72,7 +72,7 @@ export function TimelineScreen({ data, onNext }) {
   return (
     <section
       aria-label="Our Little Story Polaroid Stack"
-      className="relative h-full w-full px-5 pt-1 pb-4 safe-bottom-inset md:pt-1 md:pb-3 flex flex-col items-center justify-evenly overflow-hidden"
+      className="relative h-full w-full px-5 pt-0.5 pb-3 safe-bottom-inset md:pt-0.5 md:pb-2.5 flex flex-col items-center justify-evenly overflow-hidden"
     >
       {/* Header */}
       <div className="text-center relative z-10">
@@ -85,7 +85,7 @@ export function TimelineScreen({ data, onNext }) {
       </div>
 
       {/* Interactive Stacked Polaroid Deck */}
-      <div className="relative w-full max-w-[260px] h-[418px] flex items-center justify-center select-none">
+      <div className="relative w-full max-w-[274px] h-[432px] flex items-center justify-center select-none">
         {/* Subtle decorative background hearts */}
         <Heart
           aria-hidden="true"
@@ -202,7 +202,7 @@ export function TimelineScreen({ data, onNext }) {
       </div>
 
       {/* Deck Indicator Dots + Primary Next CTA */}
-      <div className="w-full flex flex-col items-center gap-2.5 mt-2 relative z-10">
+      <div className="w-full flex flex-col items-center gap-2 mt-1 relative z-10">
         <div className="flex items-center gap-1.5">
           {cards.map((c, idx) => (
             <button

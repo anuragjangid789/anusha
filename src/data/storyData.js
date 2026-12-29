@@ -9,7 +9,7 @@ export const STORY_DATA = {
     badge: 'Our Little Love Story',
     line1: 'HAPPY',
     line2: 'ANNIVERSARY',
-    line3: 'MY LOVE',
+    line3: 'Butkaa',
     subtitle: 'A tiny digital scrapbook made with all my heart — tap the bears for a squeeze!',
     ctaHint: 'Tap Next to begin with music ♪',
     whispers: [
@@ -129,17 +129,22 @@ export const STORY_DATA = {
   },
   loveLetter: {
     heading: 'A Letter For You',
-    greeting: 'Dearest Love,',
+    greeting: 'Meri Jaan, 💕',
     lines: [
-      'Happy anniversary to the person who makes ordinary Tuesdays feel like tiny celebrations.',
-      'Looking back at every photo, every sleepy morning text, and every silly detour we took together—I still catch myself smiling like day one.',
-      'Thank you for your patience, your softness, and the way you make life feel lighter just by being in the room.',
-      'If I had to do it all over again, I would still walk up to you, still stay too late on our first date, and still choose you in a heartbeat.',
-      'No matter how many days tick by on that counter, my favorite place will always be right next to you.',
+      'Pyar, pyar gussa hai jo mujpr tu krti hai,\nthori si natkhat, thori si badmash, thori si ziddi pr tu meri hai 🥺💖',
+      'Kya kahu kaise rahu koi nahi mera or tuu,\nTere siwa toh jag suna hai meraa. ✨🌙',
+      'Uljhan hai mn meh suljhana chata hi nahi,\nAgr tu saath hai mai uljhan yaad krta hi nahin. 🤍',
+      'Tu yeha, Tu weha, Tu mere mnn meh kahi,\nkya kahu tujse, tere bin mai kch bhi nahi. 💫',
+      'Bahut kaccha hu pyar meh, pr tera hoon yaar meh,\nHr wakt tujse milne ko bekrar meh,\nHasta hu rota hu bs tere pyar meh. 🥺💞',
+      'Kaise guzaaru ye din ye shaam bin tere,\nbs chaar kadam chl doh na saath mere.. 🌸',
+      'Ghmand hai tera mujhe, koi kheta kya, koi sunta kya,\nTu maane ya na maane, tere bin mai thaa hi kyaa.. 🌷',
+      'Bhar le mujhe bahoon meh, yahi ek khvaab hai,\nTujse tol mol nhi, tu la javaab hai 🤗💗',
+      'Kahi se churaya nahi, kahi se likha nahi,\nPata nhi ye shyar kon hai,\nBeta bs tu hi mere liye sbse anmool hai. 💎💖',
+      'Tu rutha mujse, mera mn tujhe manaye,\nIss nyai saal ki apko hardik shubhkaamnaye ❤️✨',
+      'Khuvab nahi apne sapne honge sacche,\nWish you a very happy Anniversary mere bacche ♥️🎉',
     ],
-    signature: 'All my love, always,',
-    signerName: 'Yours Forever',
-    dateLabel: 'December 28, 2026',
+    signature: 'Hamesha tumhara,',
+    signerName: 'Anurag 💕',
   },
   finale: {
     heading: 'Here’s To Us!',
@@ -149,9 +154,7 @@ export const STORY_DATA = {
     customImageUrl: '',
   },
   audio: {
-    // Optional path or URL to an MP3/audio file (e.g. "/audio/our-song.mp3").
-    // Falls back to a gentle built-in music-box loop when empty.
-    customTrackUrl: '',
+    customTrackUrl: '/audio/our-song.mp3',
     trackLabel: 'Our Song',
   },
 };

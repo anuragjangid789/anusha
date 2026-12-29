@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
+import confetti from 'canvas-confetti';
 import { Heart, Music } from 'lucide-react';
 import { HuggingBears } from '../components/illustrations/HuggingBears';
 import { PrimaryButton } from '../components/ui/PrimaryButton';
+import { ScratchCard } from '../components/ui/ScratchCard';
 
 const RISING_HEARTS = [
   { id: 'h1', left: '6%', size: 15, color: '#F472B6', opacity: 0.45, duration: 15.5, delay: -2.8, sway: 10 },
@@ -21,13 +23,34 @@ const RISING_HEARTS = [
   { id: 'h14', left: '73%', size: 15, color: '#F9A8D4', opacity: 0.46, duration: 19.4, delay: -1.1, sway: -9 },
 ];
 
-export function HeroScreen({ data, onNext }) {
+function fireRevealBurst() {
+  const prefersReducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion) return;
+
+  confetti({
+    particleCount: 28,
+    spread: 60,
+    origin: { y: 0.52 },
+    colors: ['#DB2777', '#F472B6', '#FB7185', '#FFFFFF', '#FFDCE6'],
+    disableForReducedMotion: true,
+  });
+}
+
+export function HeroScreen({ data, isRevealed, onReveal, onNext }) {
   const [tapBursts, setTapBursts] = useState([]);
   const [whisperIndex, setWhisperIndex] = useState(-1);
 
   const whispers = data.whispers || ['I love you! 💖'];
 
+  const handleScratchComplete = () => {
+    fireRevealBurst();
+    onReveal?.();
+  };
+
   const handleCardTap = () => {
+    if (!isRevealed) return;
     const id = Date.now() + Math.random();
     const offsetX = (Math.random() - 0.5) * 90;
     setTapBursts((prev) => [...prev.slice(-7), { id, offsetX }]);
@@ -41,7 +64,7 @@ export function HeroScreen({ data, onNext }) {
   return (
     <section
       aria-label="Welcome"
-      className="relative h-full w-full px-6 pt-4 pb-4 safe-bottom-inset md:pt-3 md:pb-3 flex flex-col items-center justify-evenly overflow-hidden"
+      className="relative h-full w-full px-6 pt-3 pb-4 safe-bottom-inset md:pt-2 md:pb-3 flex flex-col items-center justify-evenly overflow-hidden"
     >
       {/* Rising Floating Hearts from Bottom to Top (GPU-composited) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden z-0">
@@ -95,7 +118,7 @@ export function HeroScreen({ data, onNext }) {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.22 }}
-            className="inline-flex items-center justify-center gap-2 text-[32px] text-[#6B102E]"
+            className="inline-flex items-center justify-center gap-2 font-hand font-bold normal-case tracking-normal text-[44px] leading-none text-[#6B102E] mt-0.5"
           >
             <Heart className="w-4 h-4 fill-[#F472B6] text-[#F472B6]" aria-hidden="true" />
             <span>{data.line3}</span>
@@ -104,18 +127,17 @@ export function HeroScreen({ data, onNext }) {
         </h1>
       </div>
 
-      {/* Interactive Pastel Illustration Card with Floating Corner Hearts */}
+      {/* Scratchable Pastel Illustration Card with Floating Corner Hearts */}
       <div className="relative z-10 w-full flex flex-col items-center">
-        <motion.button
-          type="button"
+        <motion.div
           onClick={handleCardTap}
-          aria-label="Cute hugging bears illustration. Tap for a floating heart"
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
-          whileHover={{ scale: 1.015 }}
-          whileTap={{ scale: 0.97 }}
+          whileTap={isRevealed ? { scale: 0.97 } : undefined}
           transition={{ duration: 0.45, delay: 0.15, type: 'spring', stiffness: 280, damping: 22 }}
-          className="relative w-full max-w-[286px] bg-[#FFDCE6] rounded-[26px] px-4 py-4 flex flex-col items-center justify-center ring-2 ring-white/80 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DB2777]"
+          className={`relative w-full max-w-[286px] bg-[#FFDCE6] rounded-[26px] px-4 py-4 flex flex-col items-center justify-center ring-2 ring-white/80 ${
+            isRevealed ? 'cursor-pointer' : ''
+          }`}
         >
           {/* Soft cream inner spotlight behind the bears */}
           <div
@@ -128,7 +150,7 @@ export function HeroScreen({ data, onNext }) {
             aria-hidden="true"
             animate={{ y: [0, -6, 0], rotate: [-12, -4, -12], scale: [1, 1.08, 1] }}
             transition={{ duration: 3.1, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute -top-3.5 -left-2.5 w-10 h-10 rounded-full bg-[#FFF9FB] flex items-center justify-center border-2 border-[#FFDCE6]"
+            className="absolute -top-3.5 -left-2.5 w-10 h-10 rounded-full bg-[#FFF9FB] flex items-center justify-center border-2 border-[#FFDCE6] z-30 pointer-events-none"
           >
             <Heart className="w-5 h-5 fill-[#DB2777] text-[#DB2777]" />
           </motion.div>
@@ -138,7 +160,7 @@ export function HeroScreen({ data, onNext }) {
             aria-hidden="true"
             animate={{ y: [0, -7, 0], rotate: [10, 18, 10], scale: [1, 1.1, 1] }}
             transition={{ duration: 2.7, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
-            className="absolute -top-3 -right-2.5 w-9 h-9 rounded-full bg-[#FFF9FB] flex items-center justify-center border-2 border-[#FFDCE6]"
+            className="absolute -top-3 -right-2.5 w-9 h-9 rounded-full bg-[#FFF9FB] flex items-center justify-center border-2 border-[#FFDCE6] z-30 pointer-events-none"
           >
             <Heart className="w-4 h-4 fill-[#F472B6] text-[#F472B6]" />
           </motion.div>
@@ -148,7 +170,7 @@ export function HeroScreen({ data, onNext }) {
             aria-hidden="true"
             animate={{ y: [0, -4, 0], rotate: [-6, 6, -6] }}
             transition={{ duration: 2.9, repeat: Infinity, ease: 'easeInOut', delay: 0.7 }}
-            className="absolute -bottom-2.5 left-4 w-8 h-8 rounded-full bg-[#FFF9FB] flex items-center justify-center border-2 border-[#FFDCE6]"
+            className="absolute -bottom-2.5 left-4 w-8 h-8 rounded-full bg-[#FFF9FB] flex items-center justify-center border-2 border-[#FFDCE6] z-30 pointer-events-none"
           >
             <Heart className="w-3.5 h-3.5 fill-[#FB7185] text-[#FB7185]" />
           </motion.div>
@@ -158,7 +180,7 @@ export function HeroScreen({ data, onNext }) {
             aria-hidden="true"
             animate={{ scale: [1, 1.15, 1], opacity: [0.85, 1, 0.85], rotate: [0, 10, 0] }}
             transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut', delay: 0.2 }}
-            className="absolute -bottom-2.5 right-4 w-8 h-8 rounded-full bg-[#FFF9FB] flex items-center justify-center border-2 border-[#FFDCE6]"
+            className="absolute -bottom-2.5 right-4 w-8 h-8 rounded-full bg-[#FFF9FB] flex items-center justify-center border-2 border-[#FFDCE6] z-30 pointer-events-none"
           >
             <Heart className="w-4 h-4 fill-[#DB2777] text-[#DB2777]" />
           </motion.div>
@@ -180,15 +202,17 @@ export function HeroScreen({ data, onNext }) {
             ))}
           </AnimatePresence>
 
-          <div className="relative z-10">
-            <HuggingBears customImageUrl={data.customImageUrl} />
-          </div>
-        </motion.button>
+          <ScratchCard isRevealed={isRevealed} onComplete={handleScratchComplete}>
+            <div className="relative z-10 py-1">
+              <HuggingBears customImageUrl={data.customImageUrl} />
+            </div>
+          </ScratchCard>
+        </motion.div>
 
-        {/* Cute Whisper Pill when tapping the bears */}
-        <div className="h-6 mt-2 flex items-center justify-center">
+        {/* Cute Whisper Pill when tapping the revealed bears */}
+        <div className="h-5 mt-1.5 flex items-center justify-center">
           <AnimatePresence mode="wait">
-            {whisperIndex >= 0 ? (
+            {isRevealed && whisperIndex >= 0 ? (
               <motion.span
                 key={whisperIndex}
                 initial={{ opacity: 0, y: 5, scale: 0.92 }}
@@ -204,28 +228,43 @@ export function HeroScreen({ data, onNext }) {
         </div>
       </div>
 
-      {/* Subtitle + Primary CTA + Music Hint */}
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, delay: 0.25 }}
-        className="relative z-10 w-full flex flex-col items-center gap-2.5"
-      >
-        <p className="text-[13px] font-medium text-[#9D5C70] text-center max-w-[270px] leading-snug">
-          {data.subtitle}
-        </p>
+      {/* Bottom Area: Scratch Prompt before reveal -> Subtitle, Next Button & Song after reveal */}
+      <div className="relative z-10 w-full min-h-[118px] flex flex-col items-center justify-center">
+        <AnimatePresence mode="wait">
+          {isRevealed ? (
+            <motion.div
+              key="revealed-controls"
+              initial={{ opacity: 0, y: 14, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.45, type: 'spring', stiffness: 260, damping: 22 }}
+              className="w-full flex flex-col items-center gap-2.5"
+            >
+              <p className="text-[13px] font-medium text-[#9D5C70] text-center max-w-[270px] leading-snug">
+                {data.subtitle}
+              </p>
 
-        <div className="w-full">
-          <PrimaryButton label="Next" onClick={onNext} />
-        </div>
+              <div className="w-full">
+                <PrimaryButton label="Next" onClick={onNext} />
+              </div>
 
-        {data.ctaHint ? (
-          <p className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#9D5C70]/85">
-            <Music className="w-3 h-3 text-[#DB2777]" aria-hidden="true" />
-            <span>{data.ctaHint}</span>
-          </p>
-        ) : null}
-      </motion.div>
+              <p className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#9D5C70]/85">
+                <Music className="w-3 h-3 text-[#DB2777]" aria-hidden="true" />
+                <span>Playing our song ♪</span>
+              </p>
+            </motion.div>
+          ) : (
+            <motion.p
+              key="scratch-hint"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0, y: -6 }}
+              className="text-[13px] font-semibold text-[#9D5C70] text-center max-w-[240px]"
+            >
+              Scratch the pink card above to unlock your surprise 💖
+            </motion.p>
+          )}
+        </AnimatePresence>
+      </div>
     </section>
   );
 }

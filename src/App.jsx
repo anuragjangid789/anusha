@@ -36,6 +36,7 @@ export default function App() {
   const [direction, setDirection] = useState(1);
   const [isAudible, setIsAudible] = useState(false);
   const [hasInteractedAudio, setHasInteractedAudio] = useState(false);
+  const [isHeroRevealed, setIsHeroRevealed] = useState(false);
 
   const phoneScreenRef = useRef(null);
 
@@ -80,8 +81,16 @@ export default function App() {
     [step]
   );
 
+  const handleHeroReveal = async () => {
+    setIsHeroRevealed(true);
+    if (!hasInteractedAudio) {
+      const audible = await storyAudio.startFromInteraction();
+      setIsAudible(audible);
+      setHasInteractedAudio(true);
+    }
+  };
+
   const handleHeroNext = async () => {
-    // Autoplay-compliant start: only trigger music after the user taps "Next"
     if (!hasInteractedAudio) {
       const audible = await storyAudio.startFromInteraction();
       setIsAudible(audible);
@@ -104,7 +113,14 @@ export default function App() {
   const renderScreen = () => {
     switch (step) {
       case 0:
-        return <HeroScreen data={STORY_DATA.hero} onNext={handleHeroNext} />;
+        return (
+          <HeroScreen
+            data={STORY_DATA.hero}
+            isRevealed={isHeroRevealed}
+            onReveal={handleHeroReveal}
+            onNext={handleHeroNext}
+          />
+        );
       case 1:
         return (
           <TimelineScreen
